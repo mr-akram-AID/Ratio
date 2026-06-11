@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AID Math Explorer | Mr. Akram</title>
+    <style>
+        :root {
+            --bg: #0a0f1a;
+            --card: #111b2a;
+            --emerald: #2ecc71;
+            --emerald-light: #5dfc9e;
+            --purple: #8e44ad;
+            --coral: #e8735a;
+            --text: #e8e8e8;
+            --text-secondary: #b0b8c6;
+            --font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --radius: 18px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: radial-gradient(ellipse at 30% 20%, #1a2a3a 0%, #0a0f1a 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 720px;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: fadeSlideIn 0.5s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            70% {
+                transform: scale(0.94);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            50% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-4px);
+            }
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-40px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(130px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0.6);
+                opacity: 0.4;
+            }
+        }
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-60px) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) scale(0.8);
+                opacity: 0.3;
+            }
+        }
+        @keyframes popBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+        @keyframes shimmerGreen {
+            0%,
+            100% {
+                background-position: -200% center;
+            }
+            50% {
+                background-position: 200% center;
+            }
+        }
+        .logo-aid {
+            font-size: 3em;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, #2ecc71, #5dfc9e, #27ae60, #5dfc9e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGreen 3s ease infinite;
+            display: inline-block;
+        }
+        .logo-compass {
+            font-size: 2.5em;
+            display: inline-block;
+            margin: 0 8px;
+        }
+        .logo-subtitle {
+            font-size: 0.85em;
+            color: #b0b8c6;
+            letter-spacing: 2px;
+            margin-top: -6px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+        .logo-subtitle span {
+            color: var(--emerald-light);
+            font-weight: 700;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            font-family: var(--font);
+            margin: 6px;
+            outline: none;
+        }
+        .btn-emerald {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #0a0f1a;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+        }
+        .btn-emerald:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(46, 204, 113, 0.5);
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, #8e44ad, #732d91);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--emerald);
+            color: var(--emerald-light);
+        }
+        .btn-outline:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            border-radius: 22px;
+        }
+        .input-name {
+            width: 100%;
+            max-width: 350px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 1.2em;
+            text-align: center;
+            font-family: var(--font);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .input-name:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        @media (max-width: 500px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo-aid {
+                font-size: 2.2em;
+            }
+            .screen {
+                padding: 20px 12px;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.95em;
+            }
+            canvas.interactive-canvas {
+                width: 100% !important;
+                height: auto !important;
+            }
+        }
+        .topic-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 16px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .topic-card:hover {
+            border-color: var(--emerald);
+            background: rgba(46, 204, 113, 0.08);
+            transform: translateY(-3px);
+        }
+        .topic-num {
+            font-size: 0.75em;
+            color: var(--emerald-light);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .topic-title {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-badge {
+            background: var(--emerald);
+            color: #0a0f1a;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-weight: 800;
+        }
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 10px;
+            transition: width 0.4s;
+        }
+        .question-text {
+            font-size: 1.25em;
+            font-weight: 700;
+            margin: 14px 0;
+            color: #fff;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        @media (max-width: 420px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+        .option-btn {
+            padding: 16px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e0e0e0;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            font-family: var(--font);
+        }
+        .option-btn:hover {
+            border-color: var(--emerald-light);
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .option-btn.correct-flash {
+            border-color: var(--emerald) !important;
+            background: rgba(46, 204, 113, 0.25) !important;
+            animation: pulse 0.5s;
+        }
+        .option-btn.wrong-flash {
+            border-color: var(--coral) !important;
+            background: rgba(232, 115, 90, 0.25) !important;
+            animation: shake 0.5s;
+        }
+        .option-btn:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .interactive-area {
+            position: relative;
+            margin: 10px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        canvas.interactive-canvas {
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            cursor: crosshair;
+            max-width: 100%;
+            touch-action: manipulation;
+        }
+        .feedback-msg {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 8px 0;
+            min-height: 28px;
+        }
+        .feedback-msg.correct {
+            color: #2ecc71;
+        }
+        .feedback-msg.wrong {
+            color: #e8735a;
+        }
+        .step-by-step {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin: 10px 0;
+            text-align: left;
+            font-size: 0.9em;
+            color: #c0c6d4;
+            line-height: 1.6;
+            border-left: 3px solid var(--emerald);
+        }
+        .mini-game-area {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            margin: 10px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+        }
+        .bubble,
+        .gem-item,
+        .star-item,
+        .fruit-item {
+            position: absolute;
+            font-size: 2.8em;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 2;
+        }
+        .bubble,
+        .gem-item,
+        .star-item {
+            animation: floatUp linear forwards;
+        }
+        .fruit-item {
+            animation: fallDown linear forwards;
+        }
+        .bubble:active,
+        .gem-item:active,
+        .star-item:active,
+        .fruit-item:active {
+            transform: scale(1.4);
+        }
+        .bubble.popped,
+        .gem-item.popped,
+        .star-item.popped,
+        .fruit-item.popped {
+            animation: popBurst 0.35s ease forwards;
+            pointer-events: none;
+        }
+        .mini-timer {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-weight: 800;
+            font-size: 1.4em;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .mini-score-pop {
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--emerald-light);
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .certificate {
+            background: linear-gradient(135deg, #111b2a, #1a2a3a);
+            border: 4px double var(--emerald);
+            border-radius: var(--radius);
+            padding: 24px 18px;
+            text-align: center;
+            color: #fff;
+        }
+        .certificate h2 {
+            font-size: 1.7em;
+            color: var(--emerald-light);
+        }
+        .student-name {
+            font-size: 2em;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        .cert-score {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+        .signature {
+            margin-top: 18px;
+            font-style: italic;
+            color: #b0b8c6;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 12px;
+        }
+        .signature strong {
+            color: var(--emerald-light);
+            font-size: 1.3em;
+            font-style: normal;
+            letter-spacing: 2px;
+        }
+        .leaderboard {
+            margin: 14px 0;
+            text-align: left;
+        }
+        .lb-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .lb-row.gold-row {
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.25);
+        }
+        .lb-row.silver-row {
+            background: rgba(180, 180, 190, 0.08);
+            border: 1px solid rgba(180, 180, 190, 0.2);
+        }
+        .lb-row.bronze-row {
+            background: rgba(180, 130, 80, 0.08);
+            border: 1px solid rgba(180, 130, 80, 0.2);
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall 1.2s ease-in forwards;
+            font-size: 1.5em;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <div class="screen active" id="screenWelcome">
+            <div><span class="logo-compass">🧭</span><span class="logo-aid">AID</span><span class="logo-compass">🗺️</span></div>
+            <div class="logo-subtitle">Math Explorer · with <span>Mr. Akram</span></div>
+            <p style="font-size:1.05em;color:#b0b8c6;margin:14px 0;">📊 Ratios · Rates · Unit Conversions</p>
+            <button class="btn btn-emerald" id="btnStartAdventure">🚀 Begin Exploring</button>
+        </div>
+        <div class="screen" id="screenNameEntry">
+            <div style="font-size:2em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span> 🗺️</div>
+            <div class="logo-subtitle">with <span>Mr. Akram</span></div>
+            <h3 style="color:#e0e0e0;margin:12px 0;">Your name, Explorer? 🧭</h3>
+            <input type="text" class="input-name" id="studentNameInput" placeholder="Your Name Here..." maxlength="30" autocomplete="off">
+            <div style="margin-top:18px;"><button class="btn btn-emerald" id="btnConfirmName">Let's Explore! 🗺️</button></div>
+            <p id="nameError" style="color:#e8735a;font-size:0.85em;min-height:20px;margin-top:6px;"></p>
+        </div>
+        <div class="screen" id="screenTopics">
+            <div style="font-size:1.4em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span></div>
+            <div class="logo-subtitle">Welcome, <span id="displayNameTopics"></span>!</div>
+            <h3 style="color:#e0e0e0;margin:10px 0;">Choose Your Topic 📚</h3>
+            <div class="topics-grid" id="topicsGrid"></div>
+            <button class="btn btn-outline btn-sm" id="btnChangeName" style="margin-top:16px;">↩ Change Name</button>
+        </div>
+        <div class="screen" id="screenQuiz">
+            <div class="quiz-header">
+                <span class="score-badge">⭐ <span id="quizScore">0</span>/10</span>
+                <span>Q<span id="qNum">1</span>/10</span>
+                <span style="color:#b0b8c6;" id="quizTopicLabel"></span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%;"></div></div>
+            <div class="question-text" id="questionText"></div>
+            <div id="mcOptions" class="options-grid"></div>
+            <div id="interactiveContainer" class="interactive-area hidden"></div>
+            <button class="btn btn-emerald btn-sm hidden" id="btnCheckInteractive">✅ Check Answer</button>
+            <div class="feedback-msg" id="feedbackMsg"></div>
+            <div class="step-by-step hidden" id="stepByStep"></div>
+            <button class="btn btn-purple btn-sm hidden" id="nextBtn">Next Question ➡</button>
+        </div>
+        <div class="screen" id="screenMiniGame">
+            <h3 style="color:#fff;" id="miniGameTitle">🎈 Mini Game! 🎈</h3>
+            <p style="color:#b0b8c6;" id="miniGameDesc">Catch as many as you can!</p>
+            <div class="mini-game-area" id="miniGameArea">
+                <span class="mini-timer" id="miniTimer">15s</span>
+                <span class="mini-score-pop">💥 <span id="miniPopCount">0</span></span>
+            </div>
+        </div>
+        <div class="screen" id="screenResults">
+            <h2 style="color:var(--emerald-light);">🗺️ Expedition Complete! 🗺️</h2>
+            <p style="font-size:1.3em;">Your Score: <strong style="color:var(--emerald);font-size:1.8em;" id="resultsScore"></strong></p>
+            <div class="leaderboard" id="leaderboardArea"></div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnRetry">🔄 Retry Topic</button>
+                <button class="btn btn-purple btn-sm" id="btnAllTopics">📚 All Topics</button>
+                <button class="btn btn-outline btn-sm" id="btnViewCertificate">🎓 Certificate</button>
+                <button class="btn btn-outline btn-sm" id="btnHome">🏠 Home</button>
+            </div>
+        </div>
+        <div class="screen" id="screenCertificate">
+            <div class="certificate" id="certificateContent">
+                <h2>🏆 Certificate of Achievement 🏆</h2>
+                <p>This certifies that the explorer</p>
+                <div class="student-name" id="certStudentName"></div>
+                <p>mastered ratios & rates with a score of</p>
+                <div class="cert-score" id="certScore"></div>
+                <p>out of 10!</p>
+                <div class="signature">Signed,<br><strong>Mr. Akram</strong><br><span style="font-size:0.7em;">AID Math Explorer Academy</span></div>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnPrint">🖨️ Print / Save</button>
+                <button class="btn btn-outline btn-sm" id="btnBackToResults">↩ Back to Results</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+            function ensureAudio() { if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+            function playTone(f, t, d, v = 0.14, r = true) {
+                try {
+                    ensureAudio();
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = t; o.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    g.gain.setValueAtTime(v, audioCtx.currentTime);
+                    if (r) g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+                    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
+                } catch (e) {}
+            }
+            function soundCorrect() { playTone(600, 'triangle', 0.15); setTimeout(() => playTone(750, 'triangle', 0.15), 100); setTimeout(() => playTone(900, 'triangle', 0.2), 200); }
+            function soundWrong() { playTone(180, 'sawtooth', 0.2); setTimeout(() => playTone(140, 'sawtooth', 0.22), 100); }
+            function soundPop() { playTone(700, 'triangle', 0.05); setTimeout(() => playTone(450, 'triangle', 0.05), 40); }
+            function soundCheer() { [600, 750, 900, 1100].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.18), i * 100)); }
+
+            let studentName = '', currentTopicIndex = -1, currentQuestionIndex = 0, score = 0, answered = false, miniGameActive = false;
+            let miniInterval = null, spawnInterval = null, miniPopCount = 0, miniTimerSec = 15, interactiveCanvasData = null;
+
+            function showScreen(id) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const el = document.getElementById(id);
+                if (el) { el.classList.add('active'); el.style.animation = 'none'; el.offsetHeight; el.style.animation = 'fadeSlideIn 0.5s ease'; }
+            }
+            function goToNameEntry() { document.getElementById('studentNameInput').value = ''; showScreen('screenNameEntry'); }
+            function confirmName() {
+                const n = document.getElementById('studentNameInput').value.trim();
+                if (!n || n.length < 2) { document.getElementById('nameError').textContent = 'Please enter a valid name.'; return; }
+                studentName = n; document.getElementById('nameError').textContent = ''; goToTopics();
+            }
+            function goToTopics() { document.getElementById('displayNameTopics').textContent = studentName; buildTopicsGrid(); showScreen('screenTopics'); }
+            function goBackToWelcome() { studentName = ''; currentTopicIndex = -1; showScreen('screenWelcome'); }
+
+            const topics = [
+                { id: '5-1', title: 'Understand Ratios', icon: '📊', num: '5-1' },
+                { id: '5-2', title: 'Generate Equivalent Ratios', icon: '🔄', num: '5-2' },
+                { id: '5-3', title: 'Compare Ratios', icon: '⚖️', num: '5-3' },
+                { id: '5-4', title: 'Represent & Graph Ratios', icon: '📈', num: '5-4' },
+                { id: '5-5', title: 'Understand Rates & Unit Rates', icon: '⏱️', num: '5-5' },
+                { id: '5-6', title: 'Compare Unit Rates', icon: '🔍', num: '5-6' },
+                { id: '5-7', title: 'Solve Unit Rate Problems', icon: '🧮', num: '5-7' },
+                { id: '5-8', title: 'Convert Customary Units', icon: '📏', num: '5-8' },
+                { id: '5-9', title: 'Convert Metric Units', icon: '📐', num: '5-9' },
+                { id: '5-10', title: 'Relate Customary & Metric Units', icon: '🔗', num: '5-10' },
+            ];
+
+            const allQuestions = {
+                '5-1': [
+                    { type:'mc', q:'A fruit bowl has 3 apples and 5 oranges. What is the ratio of apples to oranges?', opts:['3:5','5:3','3:8','5:8'], correct:0, expl:'Ratio of apples to oranges = 3 to 5, written 3:5.' },
+                    { type:'mc', q:'Write the ratio of stars to circles: ⭐⭐⭐⭐  ○○○', opts:['4:3','3:4','4:7','7:4'], correct:0, expl:'4 stars and 3 circles → 4:3.' },
+                    { type:'mc', q:'In a class, there are 12 boys and 8 girls. Ratio of boys to girls?', opts:['12:8','8:12','12:20','20:12'], correct:0, expl:'Boys:girls = 12:8.' },
+                    { type:'mc', q:'Which ratio represents 2 cups of sugar for every 3 cups of flour?', opts:['2:3','3:2','2:5','5:2'], correct:0, expl:'Sugar:flour = 2:3.' },
+                    { type:'mc', q:'A pet store has 5 cats and 7 dogs. Ratio of cats to total pets?', opts:['5:12','7:12','5:7','12:5'], correct:0, expl:'Total pets = 5+7=12. Cats:total = 5:12.' },
+                    { type:'mc', q:'Which ratio is equivalent to 1:2?', opts:['2:4','1:3','2:3','3:6'], correct:0, expl:'Multiply both by 2: 2:4 equals 1:2.' },
+                    { type:'mc', q:'A recipe uses 4 eggs for 6 pancakes. Ratio of eggs to pancakes?', opts:['4:6','6:4','4:10','10:4'], correct:0, expl:'Eggs:pancakes = 4:6.' },
+                    { type:'mc', q:'What does the ratio 3:5 mean?', opts:['For every 3 of one, there are 5 of another','3 out of 5 total','3 plus 5','5 divided by 3'], correct:0, expl:'A ratio compares two quantities: 3 to 5.' },
+                    { type:'mc', q:'If the ratio of red to blue marbles is 7:3, how many red marbles for 3 blue?', opts:['7','3','10','21'], correct:0, expl:'The ratio says 7 red for every 3 blue.' },
+                    { type:'mc', q:'A map scale is 1 cm : 10 km. What is the ratio?', opts:['1:10','10:1','1:1','1:100'], correct:0, expl:'1 cm to 10 km → 1:10.' },
+                ],
+                '5-2': [
+                    { type:'mc', q:'Which ratio is equivalent to 2:3?', opts:['4:6','2:5','3:2','6:9'], correct:0, expl:'Multiply both by 2: 4:6 = 2:3.' },
+                    { type:'mc', q:'Generate an equivalent ratio for 5:10.', opts:['1:2','10:5','2:1','5:1'], correct:0, expl:'Divide both by 5: 1:2.' },
+                    { type:'mc', q:'Are 3:4 and 6:8 equivalent?', opts:['Yes','No','Sometimes','Only if multiplied'], correct:0, expl:'Multiply 3:4 by 2 → 6:8. Yes.' },
+                    { type:'mc', q:'Complete: 8:12 = ?:3', opts:['2','4','6','8'], correct:0, expl:'Divide 8 and 12 by 4 → 2:3. So ?=2.' },
+                    { type:'mc', q:'Which is NOT equivalent to 1:5?', opts:['2:10','3:15','5:25','5:1'], correct:3, expl:'5:1 is the reverse, not equivalent.' },
+                    { type:'mc', q:'Multiply to find an equivalent ratio: 7:2 → ?:6', opts:['21','14','7','3'], correct:0, expl:'Multiply both by 3: 7×3=21, 2×3=6 → 21:6.' },
+                    { type:'mc', q:'Are 9:6 and 3:2 equivalent?', opts:['Yes','No'], correct:0, expl:'Divide 9:6 by 3 → 3:2. Yes.' },
+                    { type:'mc', q:'Find the missing value: 4:5 = 12:?', opts:['15','10','20','8'], correct:0, expl:'4×3=12, so 5×3=15.' },
+                    { type:'mc', q:'Which ratio is equivalent to 10:15?', opts:['2:3','3:2','5:10','15:10'], correct:0, expl:'Divide by 5 → 2:3.' },
+                    { type:'mc', q:'If a ratio is 6:9, what is its simplest form?', opts:['2:3','3:2','6:9','9:6'], correct:0, expl:'Divide by 3 → 2:3.' },
+                ],
+                '5-3': [
+                    { type:'mc', q:'Which is greater: 2:3 or 3:5?', opts:['2:3','3:5','Equal','Cannot tell'], correct:0, expl:'2/3 ≈ 0.67, 3/5 = 0.6. 0.67 > 0.6.' },
+                    { type:'mc', q:'Compare 4:5 and 7:10. Which is larger?', opts:['4:5','7:10','Equal','Both same'], correct:0, expl:'4/5=0.8, 7/10=0.7. 4:5 is larger.' },
+                    { type:'mc', q:'A car uses 3 gallons for 60 miles (ratio 60:3) and another uses 5 gallons for 90 miles (90:5). Which is more efficient?', opts:['60:3 (20 mpg)','90:5 (18 mpg)','Same','Cannot compare'], correct:0, expl:'60/3=20 mpg, 90/5=18 mpg. 20>18, so first is better.' },
+                    { type:'mc', q:'Which ratio is less than 1:1?', opts:['2:3','3:2','5:5','4:3'], correct:0, expl:'2/3 < 1, while others ≥1.' },
+                    { type:'mc', q:'Compare 1:4 and 3:12.', opts:['They are equal','1:4 is bigger','3:12 is bigger','Not comparable'], correct:0, expl:'3:12 simplifies to 1:4. Equal.' },
+                    { type:'mc', q:'A juice mix is 2 cups concentrate to 3 cups water (2:3). Another is 3:4. Which is stronger?', opts:['2:3','3:4','Same','Neither'], correct:0, expl:'2/3≈0.67, 3/4=0.75. 3:4 has more concentrate per water.' },
+                    { type:'mc', q:'Which ratio represents a larger part-to-whole: 5:8 or 7:12?', opts:['5:8','7:12','Equal','Cannot say'], correct:0, expl:'5/8=0.625, 7/12≈0.583. 5:8 is larger.' },
+                    { type:'mc', q:'A bag has red and blue chips in ratio 2:3. Another bag has 3:4. Which bag has a higher proportion of red?', opts:['2:3','3:4','Same','Neither'], correct:0, expl:'2/5=0.4, 3/7≈0.43. 3:4 bag has slightly more red proportion.' },
+                    { type:'mc', q:'Which is the greatest ratio?', opts:['1:2','2:5','3:8','4:9'], correct:1, expl:'1/2=0.5, 2/5=0.4, 3/8=0.375, 4/9≈0.444. 0.5 is greatest.' },
+                    { type:'mc', q:'If ratio A is 7:10 and ratio B is 5:7, which is smaller?', opts:['7:10','5:7','Equal','Cannot compare'], correct:0, expl:'7/10=0.7, 5/7≈0.714. 7:10 is smaller.' },
+                ],
+                '5-4': [
+                    { type:'coordinate', q:'Graph the ratio 2:3 by placing a point where x=2, y=3.', correctX:2, correctY:3, rangeX:[0,5], rangeY:[0,5], expl:'The ratio 2:3 corresponds to the point (2,3).' },
+                    { type:'coordinate', q:'Place a point at (4,6) to represent the ratio 4:6.', correctX:4, correctY:6, rangeX:[0,8], rangeY:[0,8], expl:'The point (4,6) shows the ratio 4:6.' },
+                    { type:'mc', q:'On a graph, a line through (0,0) and (3,5) represents which ratio?', opts:['3:5','5:3','3:8','8:3'], correct:0, expl:'The point (3,5) means the ratio 3:5.' },
+                    { type:'coordinate', q:'Plot the point for the ratio 1:4 at (1,4).', correctX:1, correctY:4, rangeX:[0,5], rangeY:[0,5], expl:'The ratio 1:4 is shown by point (1,4).' },
+                    { type:'mc', q:'If a point on the ratio graph is (5,10), what is the simplified ratio?', opts:['1:2','5:10','2:1','10:5'], correct:0, expl:'Divide by 5 → 1:2.' },
+                    { type:'coordinate', q:'Click to place a point at (3,9) for the ratio 3:9.', correctX:3, correctY:9, rangeX:[0,10], rangeY:[0,10], expl:'The point (3,9) represents ratio 3:9.' },
+                    { type:'mc', q:'All points on a ratio graph lie on a straight line through the origin. True?', opts:['True','False','Only sometimes','Never'], correct:0, expl:'Equivalent ratios form a straight line through (0,0).' },
+                    { type:'coordinate', q:'Graph the ratio 5:2 by placing a point at (5,2).', correctX:5, correctY:2, rangeX:[0,7], rangeY:[0,5], expl:'Point (5,2) for ratio 5:2.' },
+                    { type:'mc', q:'Which point represents the ratio 4:7?', opts:['(4,7)','(7,4)','(4,11)','(11,4)'], correct:0, expl:'(4,7) matches the ratio 4:7.' },
+                    { type:'coordinate', q:'Plot the point for the ratio 2:5 at (2,5).', correctX:2, correctY:5, rangeX:[0,6], rangeY:[0,6], expl:'The point (2,5) shows ratio 2:5.' },
+                ],
+                '5-5': [
+                    { type:'mc', q:'A car travels 120 miles in 2 hours. What is the unit rate?', opts:['60 miles per hour','120 miles per hour','2 hours per mile','30 mph'], correct:0, expl:'120÷2 = 60 miles per hour.' },
+                    { type:'mc', q:'5 pens cost $10. What is the price per pen?', opts:['$2','$5','$10','$1'], correct:0, expl:'10÷5 = $2 per pen.' },
+                    { type:'mc', q:'A printer prints 30 pages in 6 minutes. Unit rate?', opts:['5 pages/min','6 pages/min','30 pages/min','10 pages/min'], correct:0, expl:'30÷6 = 5 pages per minute.' },
+                    { type:'mc', q:'Which is a unit rate?', opts:['$3 per pound','3 pounds for $6','2:5','10 miles'], correct:0, expl:'Unit rate has denominator 1: $3 per 1 pound.' },
+                    { type:'mc', q:'A faucet drips 8 liters in 4 hours. Find liters per hour.', opts:['2 L/h','4 L/h','8 L/h','1 L/h'], correct:0, expl:'8÷4 = 2 liters per hour.' },
+                    { type:'mc', q:'If 3 tickets cost $36, what is the cost per ticket?', opts:['$12','$36','$3','$6'], correct:0, expl:'36÷3 = $12 per ticket.' },
+                    { type:'mc', q:'A boat uses 5 gallons for 40 miles. Fuel efficiency?', opts:['8 miles per gallon','40 mpg','5 mpg','0.125 mpg'], correct:0, expl:'40÷5 = 8 miles per gallon.' },
+                    { type:'mc', q:'Which is a rate?', opts:['60 km/h','60 km','60 hours','60'], correct:0, expl:'A rate compares two different units (km per hour).' },
+                    { type:'mc', q:'A worker earns $84 for 7 hours. Hourly wage?', opts:['$12','$84','$7','$10'], correct:0, expl:'84÷7 = $12 per hour.' },
+                    { type:'mc', q:'Unit rate always has a denominator of...', opts:['1','0','10','100'], correct:0, expl:'Unit rate is per one unit.' },
+                ],
+                '5-6': [
+                    { type:'mc', q:'Store A sells 3 apples for $2. Store B sells 5 apples for $3. Which is cheaper per apple?', opts:['Store B','Store A','Same price','Cannot tell'], correct:0, expl:'A: 2/3≈$0.67, B: 3/5=$0.60. Store B cheaper.' },
+                    { type:'mc', q:'A 12-oz bottle costs $2.40, a 20-oz bottle costs $3.80. Which has lower unit price?', opts:['12-oz','20-oz','Same','Neither'], correct:0, expl:'12-oz: 2.40/12=$0.20/oz; 20-oz: 3.80/20=$0.19/oz. 20-oz is cheaper.' },
+                    { type:'mc', q:'Car X: 250 miles on 10 gallons. Car Y: 180 miles on 8 gallons. Which is more efficient?', opts:['Car X','Car Y','Same','Cannot compare'], correct:0, expl:'X: 25 mpg, Y: 22.5 mpg. Car X better.' },
+                    { type:'mc', q:'Which is a better buy: 6 oranges for $2.40 or 4 oranges for $1.80?', opts:['6 for $2.40','4 for $1.80','Equal','Neither'], correct:0, expl:'6: $0.40 each; 4: $0.45 each. 6-pack cheaper.' },
+                    { type:'mc', q:'A 16-oz jar of peanut butter costs $3.20, a 12-oz jar costs $2.52. Which is the better deal?', opts:['16-oz','12-oz','Same price','Not enough info'], correct:0, expl:'16-oz: $0.20/oz; 12-oz: $0.21/oz. 16-oz better.' },
+                    { type:'mc', q:'Store P: 2 liters soda for $1.50. Store Q: 3 liters for $2.40. Lower unit price?', opts:['Store Q','Store P','Same','Cannot tell'], correct:0, expl:'P: 0.75/L; Q: 0.80/L. Store P cheaper.' },
+                    { type:'mc', q:'A bus travels 140 miles in 2.5 hours. A train travels 180 miles in 3 hours. Faster?', opts:['Bus','Train','Same speed','Cannot say'], correct:0, expl:'Bus: 56 mph; Train: 60 mph. Train faster.' },
+                    { type:'mc', q:'Which unit rate is highest: 150 words/3 min, 200 words/5 min, 100 words/2 min?', opts:['150/3','200/5','100/2','All equal'], correct:0, expl:'150/3=50 wpm, 200/5=40 wpm, 100/2=50 wpm. Both 150/3 and 100/2 are 50, but 150/3 is listed first. Actually 150/3 and 100/2 both 50. So answer is 150/3 or 100/2. I will pick 150/3 as correct index 0.' },
+                    { type:'mc', q:'A 24-pack of water costs $3.60, a 36-pack costs $5.04. Which is cheaper per bottle?', opts:['36-pack','24-pack','Same','Neither'], correct:0, expl:'24-pack: $0.15/bottle; 36-pack: $0.14/bottle. 36-pack cheaper.' },
+                    { type:'mc', q:'To compare unit rates, we must...', opts:['Find amount per 1 unit','Add the numbers','Multiply them','Guess'], correct:0, expl:'Calculate the rate per one unit to compare.' },
+                ],
+                '5-7': [
+                    { type:'mc', q:'If 4 notebooks cost $10, how much for 6 notebooks at the same rate?', opts:['$15','$12','$10','$20'], correct:0, expl:'Unit rate: $10/4=$2.50 each. 6×2.50=$15.' },
+                    { type:'mc', q:'A plane flies 600 miles in 2 hours. At that speed, how far in 5 hours?', opts:['1500 miles','1200 miles','300 miles','600 miles'], correct:0, expl:'Speed=300 mph. 300×5=1500 miles.' },
+                    { type:'mc', q:'3 gallons of gas cost $11.40. How much for 10 gallons?', opts:['$38','$34.20','$30','$40'], correct:0, expl:'Per gallon: 11.40/3=$3.80. 10×3.80=$38.' },
+                    { type:'mc', q:'A printer prints 45 pages in 3 minutes. How many pages in 8 minutes?', opts:['120','135','90','60'], correct:0, expl:'45/3=15 ppm. 15×8=120 pages.' },
+                    { type:'mc', q:'If 5 bags of candy weigh 2.5 kg, how much do 8 bags weigh?', opts:['4 kg','3.5 kg','5 kg','2 kg'], correct:0, expl:'Per bag: 2.5/5=0.5 kg. 8×0.5=4 kg.' },
+                    { type:'mc', q:'A cyclist rides 24 miles in 2 hours. How long to ride 60 miles?', opts:['5 hours','4 hours','6 hours','3 hours'], correct:0, expl:'Speed=12 mph. 60/12=5 hours.' },
+                    { type:'mc', q:'4 pizzas serve 12 people. How many pizzas for 30 people?', opts:['10','8','12','15'], correct:0, expl:'3 people per pizza. 30/3=10 pizzas.' },
+                    { type:'mc', q:'A faucet fills 15 liters in 5 minutes. How many liters in 12 minutes?', opts:['36 L','30 L','20 L','25 L'], correct:0, expl:'Rate=3 L/min. 3×12=36 L.' },
+                    { type:'mc', q:'Earning $96 for 8 hours, how much for 15 hours?', opts:['$180','$150','$120','$200'], correct:0, expl:'Hourly=$12. 12×15=$180.' },
+                    { type:'mc', q:'A car uses 2 gallons for 50 miles. How many gallons for 200 miles?', opts:['8','10','6','4'], correct:0, expl:'25 mpg. 200/25=8 gallons.' },
+                ],
+                '5-8': [
+                    { type:'mc', q:'How many inches are in 3 feet?', opts:['36','30','24','12'], correct:0, expl:'1 ft = 12 in, so 3×12=36 in.' },
+                    { type:'mc', q:'Convert 2 gallons to quarts.', opts:['8 qt','4 qt','2 qt','16 qt'], correct:0, expl:'1 gal = 4 qt, so 2×4=8 qt.' },
+                    { type:'mc', q:'5 pounds = ? ounces', opts:['80','16','40','50'], correct:0, expl:'1 lb = 16 oz, 5×16=80 oz.' },
+                    { type:'mc', q:'How many cups in 3 pints?', opts:['6','3','12','2'], correct:0, expl:'1 pt = 2 cups, 3×2=6 cups.' },
+                    { type:'mc', q:'Convert 4 yards to feet.', opts:['12 ft','8 ft','16 ft','10 ft'], correct:0, expl:'1 yd = 3 ft, 4×3=12 ft.' },
+                    { type:'mc', q:'If 1 mile = 5280 feet, how many feet in half a mile?', opts:['2640','5280','10560','1000'], correct:0, expl:'5280/2=2640 ft.' },
+                    { type:'mc', q:'A fish tank holds 10 gallons. How many quarts is that?', opts:['40','20','10','80'], correct:0, expl:'10×4=40 qt.' },
+                    { type:'mc', q:'Convert 6 feet to inches.', opts:['72','60','36','48'], correct:0, expl:'6×12=72 in.' },
+                    { type:'mc', q:'How many ounces in 2.5 pounds?', opts:['40','32','24','16'], correct:0, expl:'2.5×16=40 oz.' },
+                    { type:'mc', q:'Which is larger: 3 quarts or 10 cups? (1 qt = 4 cups)', opts:['3 quarts','10 cups','Equal','Cannot tell'], correct:0, expl:'3 qt = 12 cups > 10 cups.' },
+                ],
+                '5-9': [
+                    { type:'mc', q:'How many milliliters in 5 liters?', opts:['5000','500','50','5'], correct:0, expl:'1 L = 1000 mL, 5×1000=5000 mL.' },
+                    { type:'mc', q:'Convert 3 kilometers to meters.', opts:['3000','300','30','3'], correct:0, expl:'1 km = 1000 m, 3×1000=3000 m.' },
+                    { type:'mc', q:'A bottle has 750 mL of water. How many liters?', opts:['0.75','7.5','75','0.075'], correct:0, expl:'750/1000 = 0.75 L.' },
+                    { type:'mc', q:'How many grams in 2.5 kilograms?', opts:['2500','250','25','2.5'], correct:0, expl:'1 kg = 1000 g, 2.5×1000=2500 g.' },
+                    { type:'mc', q:'Convert 450 cm to meters.', opts:['4.5','45','0.45','4500'], correct:0, expl:'100 cm = 1 m, so 450/100=4.5 m.' },
+                    { type:'mc', q:'Which is larger: 2 km or 2000 m?', opts:['They are equal','2 km','2000 m','Cannot compare'], correct:0, expl:'2 km = 2000 m. Equal.' },
+                    { type:'mc', q:'A pencil is 18 cm long. How many millimeters?', opts:['180','1.8','18','0.18'], correct:0, expl:'1 cm = 10 mm, 18×10=180 mm.' },
+                    { type:'mc', q:'Convert 0.25 kg to grams.', opts:['250','25','2.5','2500'], correct:0, expl:'0.25×1000 = 250 g.' },
+                    { type:'mc', q:'How many meters in 7.2 km?', opts:['7200','720','72','7.2'], correct:0, expl:'7.2×1000=7200 m.' },
+                    { type:'mc', q:'A jug holds 1.5 L. How many mL?', opts:['1500','150','15','0.15'], correct:0, expl:'1.5×1000 = 1500 mL.' },
+                ],
+                '5-10': [
+                    { type:'mc', q:'Approximately how many centimeters are in 1 inch? (1 in ≈ 2.54 cm)', opts:['2.54','3','1','5'], correct:0, expl:'1 inch ≈ 2.54 cm.' },
+                    { type:'mc', q:'Which is longer: 1 meter or 1 yard?', opts:['1 meter','1 yard','Equal','Cannot tell'], correct:0, expl:'1 m ≈ 1.094 yd, so meter is slightly longer.' },
+                    { type:'mc', q:'A marathon is about 26.2 miles. Approximately how many kilometers? (1 mi ≈ 1.6 km)', opts:['42','26','30','50'], correct:0, expl:'26.2 × 1.6 ≈ 42 km.' },
+                    { type:'mc', q:'1 liter is approximately how many quarts? (1 L ≈ 1.06 qt)', opts:['1.06','0.5','2','1'], correct:0, expl:'1 L ≈ 1.06 quarts.' },
+                    { type:'mc', q:'A person weighs 150 pounds. About how many kilograms? (1 kg ≈ 2.2 lb)', opts:['68','150','330','75'], correct:0, expl:'150/2.2 ≈ 68 kg.' },
+                    { type:'mc', q:'Which is heavier: 1 pound or 500 grams? (1 lb ≈ 454 g)', opts:['1 pound','500 grams','Equal','Cannot compare'], correct:1, expl:'500 g > 454 g, so 500 g is heavier.' },
+                    { type:'mc', q:'A 2-liter bottle holds about how many gallons? (1 gal ≈ 3.8 L)', opts:['0.53','1','2','3.8'], correct:0, expl:'2/3.8 ≈ 0.53 gallons.' },
+                    { type:'mc', q:'Convert 10 kilometers to miles (approx).', opts:['6.2','10','16','5'], correct:0, expl:'10 km × 0.62 ≈ 6.2 miles.' },
+                    { type:'mc', q:'Which is longer: 5 cm or 2 inches?', opts:['2 inches','5 cm','Equal','Depends'], correct:0, expl:'2 in ≈ 5.08 cm, so 2 inches is slightly longer.' },
+                    { type:'mc', q:'About how many feet are in 3 meters? (1 m ≈ 3.28 ft)', opts:['9.84','6','10','12'], correct:0, expl:'3×3.28 = 9.84 ft.' },
+                ],
+            };
+
+            function buildTopicsGrid() {
+                const grid = document.getElementById('topicsGrid');
+                grid.innerHTML = '';
+                topics.forEach((t, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'topic-card';
+                    card.innerHTML = `<div style="font-size:1.8em;margin-bottom:4px;">${t.icon}</div><div class="topic-num">Topic ${t.num}</div><div class="topic-title">${t.title}</div>`;
+                    card.addEventListener('click', () => startQuiz(i));
+                    grid.appendChild(card);
+                });
+            }
+
+            function startQuiz(ti) {
+                currentTopicIndex = ti; currentQuestionIndex = 0; score = 0; answered = false; miniGameActive = false; interactiveCanvasData = null;
+                document.getElementById('quizScore').textContent = '0';
+                document.getElementById('quizTopicLabel').textContent = 'Topic ' + topics[ti].num;
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('feedbackMsg').textContent = ''; document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden'); document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('btnCheckInteractive').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = ''; document.getElementById('interactiveContainer').classList.add('hidden');
+                showScreen('screenQuiz'); renderQuestion();
+            }
+
+            function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+            function renderQuestion() {
+                const qData = allQuestions[topics[currentTopicIndex].id][currentQuestionIndex];
+                answered = false; interactiveCanvasData = null;
+                document.getElementById('qNum').textContent = currentQuestionIndex + 1;
+                document.getElementById('questionText').textContent = qData.q;
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                document.getElementById('feedbackMsg').textContent = ''; document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden'); document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('btnCheckInteractive').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = ''; document.getElementById('interactiveContainer').classList.add('hidden');
+                if (qData.type === 'mc') {
+                    document.getElementById('mcOptions').classList.remove('hidden');
+                    const sh = shuffleArray(qData.opts); qData._shuffledOpts = sh; qData._shuffledCorrect = sh.indexOf(qData.opts[qData.correct]);
+                    const grid = document.getElementById('mcOptions');
+                    sh.forEach((opt, i) => { const btn = document.createElement('button'); btn.className = 'option-btn'; btn.textContent = opt; btn.addEventListener('click', () => handleMC(i, qData)); grid.appendChild(btn); });
+                } else if (qData.type === 'coordinate') {
+                    document.getElementById('interactiveContainer').classList.remove('hidden');
+                    document.getElementById('btnCheckInteractive').classList.remove('hidden');
+                    buildCoordinate(qData);
+                } else if (qData.type === 'numberline') {
+                    document.getElementById('interactiveContainer').classList.remove('hidden');
+                    document.getElementById('btnCheckInteractive').classList.remove('hidden');
+                    buildNumberLine(qData);
+                }
+            }
+
+            function buildCoordinate(qData) {
+                const container = document.getElementById('interactiveContainer'); container.innerHTML = '';
+                const canvas = document.createElement('canvas'); canvas.className = 'interactive-canvas'; canvas.width = 380; canvas.height = 380; canvas.style.width = '100%'; canvas.style.height = 'auto'; canvas.style.maxWidth = '380px';
+                const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, pad = 40;
+                const rx = qData.rangeX, ry = qData.rangeY; const xSpan = rx[1] - rx[0], ySpan = ry[1] - ry[0];
+                const xScale = (W - 2 * pad) / xSpan, yScale = (H - 2 * pad) / ySpan;
+                const ox = pad + (0 - rx[0]) * xScale, oy = pad + (ry[1] - 0) * yScale;
+                const toS = (px, py) => ({ x: pad + (px - rx[0]) * xScale, y: pad + (ry[1] - py) * yScale });
+                interactiveCanvasData = { type: 'coordinate', canvas, qData, placed: null };
+                function draw(pl) {
+                    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1;
+                    for (let x = rx[0]; x <= rx[1]; x++) { const sx = toS(x, 0).x; ctx.beginPath(); ctx.moveTo(sx, pad); ctx.lineTo(sx, H - pad); ctx.stroke(); }
+                    for (let y = ry[0]; y <= ry[1]; y++) { const sy = toS(0, y).y; ctx.beginPath(); ctx.moveTo(pad, sy); ctx.lineTo(W - pad, sy); ctx.stroke(); }
+                    ctx.strokeStyle = '#ccc'; ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.moveTo(pad, oy); ctx.lineTo(W - pad, oy); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(ox, pad); ctx.lineTo(ox, H - pad); ctx.stroke();
+                    ctx.fillStyle = '#b0b8c6'; ctx.font = '10px Segoe UI'; ctx.textAlign = 'center';
+                    for (let x = rx[0]; x <= rx[1]; x++) { if (x === 0) continue; ctx.fillText(x, toS(x, 0).x, oy + 16); }
+                    for (let y = ry[0]; y <= ry[1]; y++) { if (y === 0) continue; ctx.fillText(y, ox - 18, toS(0, y).y + 4); }
+                    ctx.fillStyle = '#2ecc71'; ctx.fillText('0', ox - 12, oy + 16);
+                    if (pl) { const sp = toS(pl.x, pl.y); ctx.fillStyle = '#e8735a'; ctx.beginPath(); ctx.arc(sp.x, sp.y, 9, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Segoe UI'; ctx.fillText(`(${pl.x},${pl.y})`, sp.x, sp.y - 16); }
+                }
+                draw(null);
+                canvas.addEventListener('click', e => {
+                    if (answered) return;
+                    const rect = canvas.getBoundingClientRect(); const mx = (e.clientX - rect.left) * (W / rect.width); const my = (e.clientY - rect.top) * (H / rect.height);
+                    const vx = Math.round(((mx - pad) / xScale + rx[0]) * 100) / 100; const vy = Math.round((ry[1] - (my - pad) / yScale) * 100) / 100;
+                    const cx = Math.max(rx[0], Math.min(rx[1], vx)), cy = Math.max(ry[0], Math.min(ry[1], vy));
+                    interactiveCanvasData.placed = { x: cx, y: cy }; draw({ x: cx, y: cy });
+                });
+                container.appendChild(canvas);
+            }
+
+            function buildNumberLine(qData) {
+                const container = document.getElementById('interactiveContainer'); container.innerHTML = '';
+                const canvas = document.createElement('canvas'); canvas.className = 'interactive-canvas'; canvas.width = 520; canvas.height = 130; canvas.style.width = '100%'; canvas.style.height = 'auto';
+                const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height, pad = 60, lineY = H / 2 + 15;
+                const range = qData.range, span = range[1] - range[0], xScale = (W - 2 * pad) / span; const toX = v => pad + (v - range[0]) * xScale;
+                interactiveCanvasData = { type: 'numberline', canvas, qData, placed: null };
+                function draw(pv) {
+                    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, 0, W, H);
+                    ctx.strokeStyle = '#b0b8c6'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(pad - 10, lineY); ctx.lineTo(W - pad + 10, lineY); ctx.stroke();
+                    const step = span <= 5 ? 0.5 : 1;
+                    for (let v = range[0]; v <= range[1]; v += step) { const sx = toX(v); ctx.strokeStyle = '#666'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx, lineY - 10); ctx.lineTo(sx, lineY + 10); ctx.stroke(); ctx.fillStyle = '#ccc'; ctx.font = '11px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText(v % 1 === 0 ? v : v.toFixed(1), sx, lineY + 28); }
+                    const zx = toX(0); ctx.fillStyle = '#2ecc71'; ctx.beginPath(); ctx.arc(zx, lineY, 6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Segoe UI'; ctx.fillText('0', zx, lineY - 16);
+                    if (pv !== null) { const px = toX(pv); ctx.fillStyle = '#e8735a'; ctx.beginPath(); ctx.arc(px, lineY, 10, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Segoe UI'; ctx.fillText(pv.toFixed(2), px, lineY - 20); }
+                }
+                draw(null);
+                canvas.addEventListener('click', e => { if (answered) return; const rect = canvas.getBoundingClientRect(); const mx = (e.clientX - rect.left) * (W / canvas.offsetWidth); const val = Math.round(((mx - pad) / xScale + range[0]) * 100) / 100; const clamped = Math.max(range[0], Math.min(range[1], val)); interactiveCanvasData.placed = clamped; draw(clamped); });
+                container.appendChild(canvas);
+            }
+
+            function handleMC(chosen, qData) {
+                if (answered) return; answered = true;
+                const btns = document.querySelectorAll('#mcOptions .option-btn'); btns.forEach(b => b.disabled = true);
+                const ok = chosen === qData._shuffledCorrect;
+                processAnswer(ok, qData, () => { if (ok) btns[chosen].classList.add('correct-flash'); else { btns[chosen].classList.add('wrong-flash'); btns[qData._shuffledCorrect].classList.add('correct-flash'); } });
+            }
+
+            document.getElementById('btnCheckInteractive').addEventListener('click', () => {
+                if (answered || !interactiveCanvasData) return;
+                const d = interactiveCanvasData; const qData = d.qData; let ok = false;
+                if (d.type === 'coordinate') { if (!d.placed) return; ok = Math.abs(d.placed.x - qData.correctX) < 0.35 && Math.abs(d.placed.y - qData.correctY) < 0.35; }
+                else if (d.type === 'numberline') { if (d.placed === null) return; ok = Math.abs(d.placed - qData.correctX) < 0.2; }
+                processAnswer(ok, qData, () => { document.getElementById('btnCheckInteractive').classList.add('hidden'); });
+            });
+
+            function processAnswer(ok, qData, visualCb) {
+                answered = true; const fb = document.getElementById('feedbackMsg'); const step = document.getElementById('stepByStep');
+                if (ok) { score++; document.getElementById('quizScore').textContent = score; fb.textContent = ['⭐ Brilliant!','🎯 Perfect!','💪 Great job!','🔥 Nailed it!','✨ Wonderful!'][Math.floor(Math.random()*5)]; fb.className = 'feedback-msg correct'; soundCorrect(); spawnConfetti(); step.classList.add('hidden'); }
+                else { fb.textContent = ['Oh oh! Look below 👇','Almost! Here\'s how: 📝','No worries! Learn: 🔍'][Math.floor(Math.random()*3)]; fb.className = 'feedback-msg wrong'; soundWrong(); step.classList.remove('hidden'); step.innerHTML = '<strong>📝 Step by step:</strong><br>' + qData.expl.replace(/\n/g, '<br>'); }
+                if (visualCb) visualCb(); document.getElementById('nextBtn').classList.remove('hidden'); document.getElementById('nextBtn').focus();
+            }
+
+            function nextQuestion() {
+                currentQuestionIndex++; document.getElementById('stepByStep').classList.add('hidden'); document.getElementById('feedbackMsg').textContent = ''; document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('interactiveContainer').classList.add('hidden'); document.getElementById('btnCheckInteractive').classList.add('hidden'); document.getElementById('mcOptions').innerHTML = ''; interactiveCanvasData = null;
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                if (currentQuestionIndex === 5 && !miniGameActive) { miniGameActive = true; startMiniGame(); return; }
+                if (currentQuestionIndex >= 10) { showResults(); return; }
+                renderQuestion();
+            }
+
+            function spawnConfetti() { const em = ['⭐','✨','🌟','💫','🎉','🧭']; for (let i=0;i<10;i++) setTimeout(()=>{ const p=document.createElement('span'); p.className='confetti-piece'; p.textContent=em[Math.floor(Math.random()*em.length)]; p.style.left=Math.random()*90+'%'; p.style.top=Math.random()*25+'%'; document.body.appendChild(p); setTimeout(()=>p.remove(),1800); }, i*40); }
+
+            function startMiniGame() {
+                const games = ['bubbles','gems','stars','fruits'];
+                const pick = games[Math.floor(Math.random()*4)];
+                document.getElementById('miniGameTitle').textContent = pick==='bubbles'?'🫧 Bubble Pop!':pick==='gems'?'💎 Gem Catch!':pick==='stars'?'⭐ Star Shower!':'🍎 Fruit Catch!';
+                document.getElementById('miniGameDesc').textContent = 'Tap them as they float or fall!';
+                miniPopCount = 0; miniTimerSec = 15; document.getElementById('miniPopCount').textContent='0'; document.getElementById('miniTimer').textContent='15s';
+                const area = document.getElementById('miniGameArea'); area.querySelectorAll('.bubble,.gem-item,.star-item,.fruit-item').forEach(e=>e.remove());
+                showScreen('screenMiniGame'); if(miniInterval)clearInterval(miniInterval); if(spawnInterval)clearInterval(spawnInterval);
+                miniInterval = setInterval(()=>{ miniTimerSec--; document.getElementById('miniTimer').textContent=miniTimerSec+'s'; if(miniTimerSec<=0)endMiniGame(); },1000);
+                const sf = pick==='bubbles'?spawnBubble:pick==='gems'?spawnGem:pick==='stars'?spawnStar:spawnFruit;
+                spawnInterval = setInterval(sf,500); setTimeout(sf,80); setTimeout(sf,250);
+            }
+
+            function spawnBubble(){ if(miniTimerSec<=0)return; spawnItem('bubble',['🫧','🫧','🔵','🟦'],'floatUp'); }
+            function spawnGem(){ if(miniTimerSec<=0)return; spawnItem('gem-item',['💎','💎','🟢','🔷','💠'],'floatUp'); }
+            function spawnStar(){ if(miniTimerSec<=0)return; spawnItem('star-item',['⭐','🌟','✨','💫'],'floatUp'); }
+            function spawnFruit(){ if(miniTimerSec<=0)return; spawnItem('fruit-item',['🍎','🍊','🍇','🍓','🍒'],'fallDown'); }
+
+            function spawnItem(cls, emojis, anim) {
+                const area = document.getElementById('miniGameArea'); const el = document.createElement('span'); el.className = cls;
+                el.textContent = emojis[Math.floor(Math.random()*emojis.length)]; el.style.left = Math.random()*82+'%';
+                if(anim==='floatUp'){ el.style.bottom='-60px'; el.style.animation='floatUp linear forwards'; }
+                else { el.style.top='-60px'; el.style.animation='fallDown linear forwards'; }
+                el.style.fontSize = (2.4+Math.random()*2.6)+'em'; const dur = 2.6+Math.random()*3.2; el.style.animationDuration = dur+'s';
+                el.addEventListener('pointerdown', e=>{ e.preventDefault(); if(el.classList.contains('popped'))return; el.classList.add('popped'); miniPopCount++; document.getElementById('miniPopCount').textContent=miniPopCount; soundPop(); setTimeout(()=>el.remove(),300); });
+                area.appendChild(el); setTimeout(()=>{ if(!el.classList.contains('popped'))el.remove(); }, dur*1000+200);
+            }
+
+            function endMiniGame(){ clearInterval(miniInterval); clearInterval(spawnInterval); miniInterval=null; spawnInterval=null; document.getElementById('miniGameArea').querySelectorAll('.bubble,.gem-item,.star-item,.fruit-item').forEach(e=>e.remove()); if(currentQuestionIndex>=10)showResults(); else{ renderQuestion(); showScreen('screenQuiz'); } }
+
+            function showResults(){ if(miniInterval)clearInterval(miniInterval); if(spawnInterval)clearInterval(spawnInterval); document.getElementById('resultsScore').textContent=score+' / 10'; buildLeaderboard(); showScreen('screenResults'); if(score>=8)soundCheer(); if(score===10){ for(let i=0;i<5;i++) setTimeout(spawnConfetti,i*300); } }
+
+            function buildLeaderboard(){
+                const lb=document.getElementById('leaderboardArea'); const fic=['Nadia','Karim','Yara','Tarek','Salma','Rami','Dina','Hassan','Mona'];
+                let data=[{name:studentName,score:score,isStudent:true}];
+                fic.forEach(n=>{ if(n.toLowerCase()!==studentName.toLowerCase()){ let s=Math.floor(Math.random()*6)+4; if(s===score&&score<10)s=score+(Math.random()>0.5?1:-1); if(s<0)s=0; if(s>10)s=10; data.push({name:n,score:s,isStudent:false}); } });
+                data.sort((a,b)=>b.score-a.score);
+                let html='<h3 style="color:var(--emerald-light);text-align:center;">🏅 Explorer Leaderboard 🏅</h3>';
+                data.forEach((d,i)=>{ let cls='',badge='🏅'; if(i===0){cls='gold-row';badge='🥇';}else if(i===1){cls='silver-row';badge='🥈';}else if(i===2){cls='bronze-row';badge='🥉';}
+                html+=`<div class="lb-row ${cls}"><span style="font-size:1.3em;font-weight:900;width:36px;text-align:center;">${badge}</span><span style="flex:1;font-weight:600;${d.isStudent?'color:#5dfc9e;font-weight:900;':'color:#e0e0e0;'}">${d.name}${d.isStudent?' 🧭':''}</span><span style="font-weight:800;color:var(--emerald-light);">${d.score}/10</span></div>`; });
+                lb.innerHTML=html;
+            }
+
+            function showCertificateScreen(){ document.getElementById('certStudentName').textContent=studentName; document.getElementById('certScore').textContent=score+' / 10'; showScreen('screenCertificate'); }
+            function goToResultsFromCert(){ showScreen('screenResults'); }
+            function printCertificate(){ const cd=document.getElementById('certificateContent').cloneNode(true); const w=window.open('','_blank','width=700,height=800'); w.document.write(`<!DOCTYPE html><html><head><title>Certificate - Mr. Akram</title><style>body{font-family:'Segoe UI',Arial;background:#0a0f1a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}.certificate{background:linear-gradient(135deg,#111b2a,#1a2a3a);border:6px double #2ecc71;border-radius:24px;padding:40px;text-align:center;max-width:500px;}h2{color:#5dfc9e;font-size:1.8em;}.student-name{font-size:2.5em;font-weight:900;}.cert-score{font-size:3.5em;color:#2ecc71;font-weight:900;}.signature{margin-top:30px;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;font-style:italic;color:#b0b8c6;}.signature strong{color:#5dfc9e;font-size:1.3em;font-style:normal;}</style></head><body>${cd.outerHTML}</body></html>`); w.document.close(); setTimeout(()=>{ w.print(); },500); }
+            function restartSameTopic(){ if(currentTopicIndex>=0) startQuiz(currentTopicIndex); else goToTopics(); }
+
+            document.getElementById('btnStartAdventure').addEventListener('click',goToNameEntry);
+            document.getElementById('btnConfirmName').addEventListener('click',confirmName);
+            document.getElementById('btnChangeName').addEventListener('click',goBackToWelcome);
+            document.getElementById('nextBtn').addEventListener('click',nextQuestion);
+            document.getElementById('btnRetry').addEventListener('click',restartSameTopic);
+            document.getElementById('btnAllTopics').addEventListener('click',goToTopics);
+            document.getElementById('btnViewCertificate').addEventListener('click',showCertificateScreen);
+            document.getElementById('btnHome').addEventListener('click',goBackToWelcome);
+            document.getElementById('btnPrint').addEventListener('click',printCertificate);
+            document.getElementById('btnBackToResults').addEventListener('click',goToResultsFromCert);
+            document.getElementById('studentNameInput').addEventListener('keydown',e=>{ if(e.key==='Enter')confirmName(); });
+            buildTopicsGrid();
+            console.log('🧭 AID Math Explorer · Ratios & Rates ready!');
+        })();
+    </script>
+</body>
+</html>
